@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahal App | Booking Management</title>
+    <meta name="description" content="Premium hall booking management system for all your event coordination needs.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="view">
+            <header>
+                <div class="logo">
+                    <h1>Mahal<span>App</span></h1>
+                </div>
+                <p class="subtitle">Main Menu</p>
+            </header>
+            
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="showView('addView')">
+                    <div class="icon">➕</div>
+                    <span>Add Booking</span>
+                </button>
+                <button class="menu-btn" onclick="showView('listView')">
+                    <div class="icon">📅</div>
+                    <span>View Bookings</span>
+                </button>
+                <button class="menu-btn" onclick="showView('checkView')">
+                    <div class="icon">🔍</div>
+                    <span>Check Date</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Add Booking Screen -->
+        <div id="addView" class="view hidden">
+            <button class="back-link" onclick="showView('homeScreen')">← Back to Menu</button>
+            <section class="booking-form-section">
+                <div class="card">
+                    <h2>Add Booking</h2>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="hall">Select Hall</label>
+                            <select id="hall" required>
+                                <option value="" disabled selected>Choose a hall...</option>
+                                <option value="MSP ILLAM">MSP ILLAM</option>
+                                <option value="MKS ILLAM">MKS ILLAM</option>
+                                <option value="MSG ILLAM">MSG ILLAM</option>
+                                <option value="MKS GRANDS">MKS GRANDS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Booking Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Customer Name</label>
+                            <input type="text" id="name" placeholder="Name of customer" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Book Now</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- View Bookings Screen -->
+        <div id="listView" class="view hidden">
+            <button class="back-link" onclick="showView('homeScreen')">← Back to Menu</button>
+            <section class="booking-list-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>View Bookings</h2>
+                    </div>
+                    
+                    <div class="filter-container">
+                        <div class="form-group">
+                            <label for="filterHall">Select Hall to View</label>
+                            <select id="filterHall">
+                                <option value="" selected disabled>Choose a hall...</option>
+                                <option value="MSP ILLAM">MSP ILLAM</option>
+                                <option value="MKS ILLAM">MKS ILLAM</option>
+                                <option value="MSG ILLAM">MSG ILLAM</option>
+                                <option value="MKS GRANDS">MKS GRANDS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="searchInput">Search by Name or Date</label>
+                            <input type="text" id="searchInput" placeholder="Enter name or yyyy-mm-dd...">
+                        </div>
+                    </div>
+
+                    <div id="bookingsDisplay" class="bookings-list">
+                        <!-- Results will appear here as Date - Name -->
+                    </div>
+
+                    <div id="noDataList" class="empty-state hidden">
+                        <p>No bookings found</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Check Date Screen -->
+        <div id="checkView" class="view hidden">
+            <button class="back-link" onclick="showView('homeScreen')">← Back to Menu</button>
+            <section class="check-date-section">
+                <div class="card">
+                    <h2>Check Date</h2>
+                    <div class="form-group">
+                        <label for="checkDate">Select Date</label>
+                        <input type="date" id="checkDate">
+                    </div>
+                    <button id="checkBtn" class="btn-primary">Check Halls</button>
+                    
+                    <div id="checkResultList" class="availability-results">
+                        <!-- Results for Hall 1-4 will appear here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmModal" class="modal hidden">
+            <div class="modal-content card">
+                <h2>Confirm Booking?</h2>
+                <div class="confirm-details">
+                    <p><strong>Hall:</strong> <span id="confHall"></span></p>
+                    <p><strong>Date:</strong> <span id="confDate"></span></p>
+                    <p><strong>Name:</strong> <span id="confName"></span></p>
+                </div>
+                <div class="modal-actions">
+                    <button id="confirmSave" class="btn-primary">Confirm</button>
+                    <button id="cancelSave" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Mahal App. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

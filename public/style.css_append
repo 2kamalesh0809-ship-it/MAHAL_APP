@@ -1,0 +1,34 @@
+@media (max-width: 600px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .menu-btn {
+        padding: 2.5rem 1.5rem;
+        font-size: 1.25rem;
+    }
+    
+    .app-container {
+        padding: 1rem;
+    }
+}
+
+.bookings-list {
+    margin-top: 1.5rem;
+}
+
+.booking-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--primary);
+    padding: 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 0 12px 12px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
